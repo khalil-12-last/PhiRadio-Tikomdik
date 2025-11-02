@@ -1,16 +1,7 @@
+// app/layout.tsx
 import "./globals.css";
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+import { GeistSans, GeistMono } from "geist/font"; // Correct import
 
 export const metadata: Metadata = {
   title: "PiRadio",
@@ -23,18 +14,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" className={GeistSans.variable}>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-gray-100`}
+        className={`${GeistSans.className} ${GeistMono.variable} antialiased bg-gray-100`}
       >
-        {/* Navbar tetap di atas layar */}
+        {/* Fixed Navbar */}
         <header className="fixed top-0 left-0 w-full bg-blue-600 text-white py-4 shadow-md z-50">
           <div className="max-w-6xl mx-auto px-4 flex items-center justify-between">
             <h1 className="text-2xl font-bold">PiRadio</h1>
           </div>
         </header>
 
-        {/* Konten utama, beri jarak di bawah navbar */}
+        {/* Main content with top padding */}
         <main className="pt-20">{children}</main>
       </body>
     </html>
